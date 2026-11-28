@@ -342,7 +342,7 @@ def contact(c):
 <div><dt>{c.t(('WhatsApp / phone','واتساب / هاتف'))}</dt><dd dir="ltr">{PHONE}</dd></div>
 <div><dt>{c.t(('Email','البريد'))}</dt><dd dir="ltr">{EMAIL}</dd></div>
 <div><dt>{c.t(('Hours','المواعيد'))}</dt><dd>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</dd></div>
-<div><dt>{c.t(('Payment','الدفع'))}</dt><dd><a href="{c.url('/payment-options/')}">{E(c.t(('Tabby, Tamara, e& money, Aani, link, transfer, cash','تابي، تمارا، e& money، آني، رابط، تحويل، نقداً')))}</a></dd></div>
+<div><dt>{c.t(('Payment','الدفع'))}</dt><dd><a href="{c.url('/payment-options/')}">{E(c.t(('Tabby, Tamara, payment link, cash collection and more','تابي، تمارا، رابط دفع، تحصيل نقدي والمزيد')))}</a></dd></div>
 <div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Announced soon','يُعلن عنه قريباً'))}</dd></div></dl>
 <div style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem">{wa_btn(c,('Chat on WhatsApp','تحدث على واتساب'))}<a class="btn btn-ghost" href="mailto:{EMAIL}">{c.t(('Email us','راسلنا بالبريد'))}</a></div></div>
 </div></div>'''
@@ -353,16 +353,16 @@ def contact(c):
 PAYMENTS = [
  (('Tabby','تابي'),('Split the payment into instalments with Tabby, subject to Tabby approval and terms.','قسّط المبلغ على دفعات عبر تابي، حسب موافقة تابي وشروطها.')),
  (('Tamara','تمارا'),('Pay in instalments with Tamara, subject to Tamara approval and terms.','ادفع على أقساط عبر تمارا، حسب موافقة تمارا وشروطها.')),
- (('e& money deposit','إيداع e& money'),('The easiest cash option. Deposit at any e& money machine, the same recharge machines you find in shops and supermarkets all over the UAE. No need to look for a bank ATM. Send us the receipt and we start.','أسهل طريقة للدفع نقداً. أودع المبلغ عبر أي جهاز e& money، وهي نفس أجهزة إعادة الشحن الموجودة في المحلات والسوبرماركت في كل أنحاء الإمارات، دون الحاجة للبحث عن جهاز صراف لبنك معين. أرسل لنا الإيصال ونبدأ.')),
- (('Aani instant payment','الدفع الفوري عبر آني'),('Pay instantly from your bank app with Aani, the UAE instant payment service. The money arrives in seconds, any time of day.','ادفع فوراً من تطبيق بنكك عبر آني، خدمة الدفع الفوري في الإمارات. يصل المبلغ خلال ثوانٍ وفي أي وقت.')),
  (('Payment link','رابط دفع'),('We send a secure link on WhatsApp and you pay by debit or credit card from your phone.','نرسل لك رابطاً آمناً على واتساب وتدفع بالبطاقة البنكية أو الائتمانية من هاتفك.')),
+ (('Cash collection','تحصيل نقدي'),('Can\'t come to us? Our delivery staff can come to you and collect the cash by hand. Ask us on WhatsApp to book a collection.','لا تستطيع الحضور؟ يمكن لمندوب التوصيل لدينا الحضور إليك واستلام المبلغ نقداً باليد. اطلب موعد التحصيل عبر واتساب.')),
+ (('e& money deposit','إيداع e& money'),('Deposit cash at any e& money machine, the same recharge machines you find in shops and supermarkets all over the UAE. No need to look for a bank ATM. Send us the receipt and we start.','أودع المبلغ نقداً عبر أي جهاز e& money، وهي نفس أجهزة إعادة الشحن الموجودة في المحلات والسوبرماركت في كل أنحاء الإمارات، دون الحاجة للبحث عن جهاز صراف لبنك معين. أرسل لنا الإيصال ونبدأ.')),
+ (('Aani instant payment','الدفع الفوري عبر آني'),('Pay instantly from your bank app with Aani, the UAE instant payment service. The money arrives in seconds, any time of day.','ادفع فوراً من تطبيق بنكك عبر آني، خدمة الدفع الفوري في الإمارات. يصل المبلغ خلال ثوانٍ وفي أي وقت.')),
  (('Bank transfer','تحويل بنكي'),('Transfer to our company bank account. We share the account details with your quote.','حوّل إلى حساب الشركة البنكي، ونرسل لك بيانات الحساب مع عرض السعر.')),
  (('Bank cash deposit','إيداع نقدي في البنك'),('Deposit cash into our account at a bank cash deposit machine and send us the receipt.','أودع المبلغ نقداً في حسابنا عبر جهاز الإيداع النقدي في البنك وأرسل لنا الإيصال.')),
  (('Cash at our office','نقداً في مكتبنا'),('Visit our office and pay cash directly at the counter.','زر مكتبنا وادفع نقداً مباشرة.')),
- (('Cash collection','تحصيل نقدي'),('Can\'t come to us? Our delivery staff can come to you and collect the cash by hand. Ask us on WhatsApp to book a collection.','لا تستطيع الحضور؟ يمكن لمندوب التوصيل لدينا الحضور إليك واستلام المبلغ نقداً باليد. اطلب موعد التحصيل عبر واتساب.')),
  ]
-PAY_NAMES_EN = 'Tabby, Tamara, e& money deposit, Aani, payment link, bank transfer, cash at our office or cash collection'
-PAY_NAMES_AR = 'تابي وتمارا وإيداع e& money وآني ورابط الدفع والتحويل البنكي والنقد في المكتب أو التحصيل النقدي'
+PAY_NAMES_EN = 'Tabby, Tamara, payment link, cash collection, e& money deposit, Aani, bank transfer or cash at our office'
+PAY_NAMES_AR = 'تابي وتمارا ورابط الدفع والتحصيل النقدي وإيداع e& money وآني والتحويل البنكي أو النقد في المكتب'
 PAY_FAQ = [
  (('Can I pay for typing and visa services with Tabby?','هل يمكنني دفع رسوم الطباعة والإقامات عبر تابي؟'),('Yes. Laprocx accepts Tabby, so you can split the payment into instalments. Approval and the instalment plan are decided by Tabby. Tell us on WhatsApp that you want to pay with Tabby and we send you the payment link.','نعم. تقبل لابروكس الدفع عبر تابي، فيمكنك تقسيط المبلغ على دفعات. وتحدد تابي الموافقة وخطة الأقساط. أخبرنا على واتساب أنك تريد الدفع عبر تابي ونرسل لك رابط الدفع.')),
  (('Do you accept Tamara?','هل تقبلون تمارا؟'),('Yes. You can pay with Tamara in instalments. Approval and the plan are decided by Tamara.','نعم. يمكنك الدفع عبر تمارا على أقساط، وتحدد تمارا الموافقة والخطة.')),
@@ -375,12 +375,12 @@ def pay_line(c):
     return c.t((f'You can pay by {E(PAY_NAMES_EN)}. <a href="{c.url("/payment-options/")}">See payment options</a>.', f'يمكنك الدفع عبر {E(PAY_NAMES_AR)}. <a href="{c.url("/payment-options/")}">طرق الدفع</a>.'))
 def payment_page(c):
     items=[HOME_CRUMB, ('/payment-options/', ('Payment options','طرق الدفع'))]
-    cards=''.join(f'<div class="card pay"><h3>{E(c.t(n))}</h3><p>{E(c.t(d))}</p></div>' for n,d in PAYMENTS)
+    cards=''.join(f'<div class="card pay{" hl" if i<4 else ""}"><h3>{E(c.t(n))}</h3><p>{E(c.t(d))}</p></div>' for i,(n,d) in enumerate(PAYMENTS))
     faq=''.join(f'<details{" open" if i==0 else ""}><summary>{E(c.t(q))}</summary><p>{E(c.t(a))}</p></details>' for i,(q,a) in enumerate(PAY_FAQ))
     msg=c.t(('Hello Laprocx, I would like to pay with Tabby or Tamara for: ','مرحباً لابروكس، أريد الدفع عبر تابي أو تمارا مقابل: '))
     body=f'''<section class="page-hero" style="padding:0"><div class="wrap">{crumbs_html(c,items)}
 <p class="eyebrow">{c.t(('Payment options','طرق الدفع'))}</p><h1>{c.t(('Pay with Tabby, Tamara or the way that suits you','ادفع عبر تابي أو تمارا أو بالطريقة التي تناسبك'))}</h1>
-<p class="lede">{E(c.t(('Laprocx accepts Tabby and Tamara for typing, visa, PRO and company services, so you can split the cost into instalments. You can also pay cash at any e& money machine near you, pay instantly with Aani, use a payment link or bank transfer, pay cash at our office, or have our staff collect the cash from you.','تقبل لابروكس الدفع عبر تابي وتمارا لخدمات الطباعة والإقامات والمندوب والشركات، لتقسّط التكلفة على دفعات. ويمكنك أيضاً الدفع نقداً عبر أي جهاز e& money قريب منك، أو الدفع الفوري عبر آني، أو رابط دفع أو تحويل بنكي، أو نقداً في مكتبنا، أو يستلم مندوبنا المبلغ منك نقداً.')))}</p>
+<p class="lede">{E(c.t(('Laprocx accepts Tabby and Tamara for typing, visa, PRO and company services, so you can split the cost into instalments. You can also pay by payment link from your phone, have our staff collect the cash from you, or use e& money, Aani, bank transfer or cash at our office.','تقبل لابروكس الدفع عبر تابي وتمارا لخدمات الطباعة والإقامات والمندوب والشركات، لتقسّط التكلفة على دفعات. ويمكنك أيضاً الدفع عبر رابط دفع من هاتفك، أو يستلم مندوبنا المبلغ منك نقداً، أو الدفع عبر e& money أو آني أو التحويل البنكي أو نقداً في مكتبنا.')))}</p>
 <div class="btns">{wa_btn(c,('Pay with Tabby or Tamara','ادفع عبر تابي أو تمارا'),msg)}</div></div></section>
 <div class="wrap content">
 <h2 class="sub-h">{c.t(('Ways to pay','طرق الدفع المتاحة'))}</h2><div class="cards pay-grid">{cards}</div>
