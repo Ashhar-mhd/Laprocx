@@ -79,7 +79,7 @@ def footer(c):
 <p style="margin-top:1rem"><span dir="ltr">{PHONE}</span><br>{EMAIL}<br>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</p></div>
 <div><h4>{c.t(('For business','للشركات'))}</h4><ul>{biz}</ul></div>
 <div><h4>{c.t(('For individuals','للأفراد'))}</h4><ul>{ind}</ul></div>
-<div><h4>{c.t(('Laprocx','لابروكس'))}</h4><ul>{li('/pro-plans/',('PRO plans','باقات المندوب'))}{li('/brief/',('Daily Brief','الموجز اليومي'))}{li('/estimate/',('Fee estimate','تقدير الرسوم'))}{li('/about/',('About','من نحن'))}{li('/contact/',('Contact','تواصل معنا'))}</ul></div>
+<div><h4>{c.t(('Laprocx','لابروكس'))}</h4><ul>{li('/pro-plans/',('PRO plans','باقات المندوب'))}{li('/brief/',('Daily Brief','الموجز اليومي'))}{li('/estimate/',('Fee estimate','تقدير الرسوم'))}{li('/payment-options/',('Payment options','طرق الدفع'))}{li('/about/',('About','من نحن'))}{li('/contact/',('Contact','تواصل معنا'))}</ul></div>
 <div class="legal"><span>{c.t(('© 2026 Laprocx Business Services. A private business services company.','© ٢٠٢٦ لابروكس لخدمات الأعمال. شركة خدمات خاصة.'))}</span><span><a href="{c.url('/privacy/')}">{c.t(('Privacy','الخصوصية'))}</a> · <a href="{c.url('/terms/')}">{c.t(('Terms','الشروط'))}</a></span></div>
 <p class="credit">{c.t(('Website designed by','تصميم الموقع:'))} <a href="{IG_CREDIT}" target="_blank" rel="noopener" dir="ltr">@Ashar_Mhd__</a></p>
 </div></footer>
@@ -207,7 +207,7 @@ def service_page(c, s):
 <section class="part"><h2><i></i><span>{c.t(('Documents you usually need','المستندات المطلوبة عادةً'))}</span></h2><ul class="checks">{docs}</ul>
 <p class="note-sm">{c.t(('We confirm the exact list for your case on WhatsApp before you start.','نؤكد لك القائمة الدقيقة لحالتك على واتساب قبل البدء.'))}</p></section>
 <section class="part"><h2><i></i><span>{c.t(('How it works','كيف تتم المعاملة'))}</span></h2><ol class="flow">{steps}</ol></section>
-<section class="part"><h2><i></i><span>{c.t(('Fees','الرسوم'))}</span></h2><p>{c.t(('You pay two things: the government fees, charged at cost, and our service fee. We send both in a written quote before we start, so there are no surprises.','تدفع أمرين: الرسوم الحكومية بتكلفتها الفعلية، ورسوم خدمتنا. نرسلهما في عرض مكتوب قبل البدء حتى لا تكون هناك مفاجآت.'))}</p></section>
+<section class="part"><h2><i></i><span>{c.t(('Fees','الرسوم'))}</span></h2><p>{c.t(('You pay two things: the government fees, charged at cost, and our service fee. We send both in a written quote before we start, so there are no surprises.','تدفع أمرين: الرسوم الحكومية بتكلفتها الفعلية، ورسوم خدمتنا. نرسلهما في عرض مكتوب قبل البدء حتى لا تكون هناك مفاجآت.'))} {pay_line(c)}</p></section>
 <section class="part do"><h2><i></i><span>{c.t(('Common questions','أسئلة شائعة'))}</span></h2><div class="faq">{faq}</div>
 {wa_btn(c, ('Ask us on WhatsApp','اسألنا على واتساب'), msg)}</section>
 <p class="disc">{c.t(('Laprocx is a private business services company. We prepare and submit applications through the official government channels. Rules and fees can change, and we check them before every application.','لابروكس شركة خدمات أعمال خاصة. نجهز الطلبات ونقدمها عبر القنوات الحكومية الرسمية. القواعد والرسوم قد تتغير، ونتحقق منها قبل كل معاملة.'))}</p>
@@ -342,11 +342,57 @@ def contact(c):
 <div><dt>{c.t(('WhatsApp / phone','واتساب / هاتف'))}</dt><dd dir="ltr">{PHONE}</dd></div>
 <div><dt>{c.t(('Email','البريد'))}</dt><dd dir="ltr">{EMAIL}</dd></div>
 <div><dt>{c.t(('Hours','المواعيد'))}</dt><dd>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</dd></div>
+<div><dt>{c.t(('Payment','الدفع'))}</dt><dd><a href="{c.url('/payment-options/')}">{E(c.t(('Tabby, Tamara, e& money, Aani, link, transfer, cash','تابي، تمارا، e& money، آني، رابط، تحويل، نقداً')))}</a></dd></div>
 <div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Announced soon','يُعلن عنه قريباً'))}</dd></div></dl>
 <div style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem">{wa_btn(c,('Chat on WhatsApp','تحدث على واتساب'))}<a class="btn btn-ghost" href="mailto:{EMAIL}">{c.t(('Email us','راسلنا بالبريد'))}</a></div></div>
 </div></div>'''
     write_page(c, c.t(('Contact Laprocx Business Services','تواصل مع لابروكس لخدمات الأعمال')),
       c.t((f'Contact Laprocx on WhatsApp {PHONE} or {EMAIL}. Open Monday to Saturday, 9 AM to 10 PM.',f'تواصل مع لابروكس على واتساب {PHONE} أو {EMAIL}. من الاثنين إلى السبت، ٩ صباحاً – ١٠ مساءً.')), body, [crumbs_schema(c,items)])
+
+# ---------------------------------------------------------------- payment options
+PAYMENTS = [
+ (('Tabby','تابي'),('Split the payment into instalments with Tabby, subject to Tabby approval and terms.','قسّط المبلغ على دفعات عبر تابي، حسب موافقة تابي وشروطها.')),
+ (('Tamara','تمارا'),('Pay in instalments with Tamara, subject to Tamara approval and terms.','ادفع على أقساط عبر تمارا، حسب موافقة تمارا وشروطها.')),
+ (('e& money deposit','إيداع e& money'),('The easiest cash option. Deposit at any e& money machine, the same recharge machines you find in shops and supermarkets all over the UAE. No need to look for a bank ATM. Send us the receipt and we start.','أسهل طريقة للدفع نقداً. أودع المبلغ عبر أي جهاز e& money، وهي نفس أجهزة إعادة الشحن الموجودة في المحلات والسوبرماركت في كل أنحاء الإمارات، دون الحاجة للبحث عن جهاز صراف لبنك معين. أرسل لنا الإيصال ونبدأ.')),
+ (('Aani instant payment','الدفع الفوري عبر آني'),('Pay instantly from your bank app with Aani, the UAE instant payment service. The money arrives in seconds, any time of day.','ادفع فوراً من تطبيق بنكك عبر آني، خدمة الدفع الفوري في الإمارات. يصل المبلغ خلال ثوانٍ وفي أي وقت.')),
+ (('Payment link','رابط دفع'),('We send a secure link on WhatsApp and you pay by debit or credit card from your phone.','نرسل لك رابطاً آمناً على واتساب وتدفع بالبطاقة البنكية أو الائتمانية من هاتفك.')),
+ (('Bank transfer','تحويل بنكي'),('Transfer to our company bank account. We share the account details with your quote.','حوّل إلى حساب الشركة البنكي، ونرسل لك بيانات الحساب مع عرض السعر.')),
+ (('Bank cash deposit','إيداع نقدي في البنك'),('Deposit cash into our account at a bank cash deposit machine and send us the receipt.','أودع المبلغ نقداً في حسابنا عبر جهاز الإيداع النقدي في البنك وأرسل لنا الإيصال.')),
+ (('Cash at our office','نقداً في مكتبنا'),('Visit our office and pay cash directly at the counter.','زر مكتبنا وادفع نقداً مباشرة.')),
+ (('Cash collection','تحصيل نقدي'),('Can\'t come to us? Our delivery staff can come to you and collect the cash by hand. Ask us on WhatsApp to book a collection.','لا تستطيع الحضور؟ يمكن لمندوب التوصيل لدينا الحضور إليك واستلام المبلغ نقداً باليد. اطلب موعد التحصيل عبر واتساب.')),
+ ]
+PAY_NAMES_EN = 'Tabby, Tamara, e& money deposit, Aani, payment link, bank transfer, cash at our office or cash collection'
+PAY_NAMES_AR = 'تابي وتمارا وإيداع e& money وآني ورابط الدفع والتحويل البنكي والنقد في المكتب أو التحصيل النقدي'
+PAY_FAQ = [
+ (('Can I pay for typing and visa services with Tabby?','هل يمكنني دفع رسوم الطباعة والإقامات عبر تابي؟'),('Yes. Laprocx accepts Tabby, so you can split the payment into instalments. Approval and the instalment plan are decided by Tabby. Tell us on WhatsApp that you want to pay with Tabby and we send you the payment link.','نعم. تقبل لابروكس الدفع عبر تابي، فيمكنك تقسيط المبلغ على دفعات. وتحدد تابي الموافقة وخطة الأقساط. أخبرنا على واتساب أنك تريد الدفع عبر تابي ونرسل لك رابط الدفع.')),
+ (('Do you accept Tamara?','هل تقبلون تمارا؟'),('Yes. You can pay with Tamara in instalments. Approval and the plan are decided by Tamara.','نعم. يمكنك الدفع عبر تمارا على أقساط، وتحدد تمارا الموافقة والخطة.')),
+ (('Can I pay online without visiting the office?','هل يمكنني الدفع أونلاين دون زيارة المكتب؟'),('Yes. Pay by Aani, payment link, bank transfer, e& money deposit or bank cash deposit, then send us the receipt on WhatsApp.','نعم. ادفع عبر آني أو رابط الدفع أو التحويل البنكي أو إيداع e& money أو الإيداع النقدي في البنك، ثم أرسل لنا الإيصال على واتساب.')),
+ (('Can I pay cash near my home?','هل يمكنني الدفع نقداً بالقرب من منزلي؟'),('Yes. Use e& money deposit at any e& money recharge machine. These machines are in shops and supermarkets across the UAE, so there is usually one close to you. Send us the receipt on WhatsApp.','نعم. استخدم إيداع e& money عبر أي جهاز إعادة شحن من e& money. هذه الأجهزة موجودة في المحلات والسوبرماركت في كل أنحاء الإمارات، فغالباً يوجد جهاز قريب منك. أرسل لنا الإيصال على واتساب.')),
+ (('Can your staff collect the cash from me?','هل يمكن لمندوبكم استلام المبلغ نقداً مني؟'),('Yes. If you can\'t come to us, our delivery staff can come to you and collect the cash by hand. Message us on WhatsApp to arrange a time. You can also pay cash at our office.','نعم. إذا لم تستطع الحضور، يمكن لمندوب التوصيل لدينا الحضور إليك واستلام المبلغ نقداً باليد. راسلنا على واتساب لتحديد الموعد. ويمكنك أيضاً الدفع نقداً في مكتبنا.')),
+ (('Can government fees be paid in instalments too?','هل يمكن تقسيط الرسوم الحكومية أيضاً؟'),('It depends on the service. We tell you in your written quote which amounts can be paid with Tabby or Tamara.','يعتمد ذلك على الخدمة. نوضح لك في العرض المكتوب أي المبالغ يمكن دفعها عبر تابي أو تمارا.')),
+]
+def pay_line(c):
+    return c.t((f'You can pay by {E(PAY_NAMES_EN)}. <a href="{c.url("/payment-options/")}">See payment options</a>.', f'يمكنك الدفع عبر {E(PAY_NAMES_AR)}. <a href="{c.url("/payment-options/")}">طرق الدفع</a>.'))
+def payment_page(c):
+    items=[HOME_CRUMB, ('/payment-options/', ('Payment options','طرق الدفع'))]
+    cards=''.join(f'<div class="card pay"><h3>{E(c.t(n))}</h3><p>{E(c.t(d))}</p></div>' for n,d in PAYMENTS)
+    faq=''.join(f'<details{" open" if i==0 else ""}><summary>{E(c.t(q))}</summary><p>{E(c.t(a))}</p></details>' for i,(q,a) in enumerate(PAY_FAQ))
+    msg=c.t(('Hello Laprocx, I would like to pay with Tabby or Tamara for: ','مرحباً لابروكس، أريد الدفع عبر تابي أو تمارا مقابل: '))
+    body=f'''<section class="page-hero" style="padding:0"><div class="wrap">{crumbs_html(c,items)}
+<p class="eyebrow">{c.t(('Payment options','طرق الدفع'))}</p><h1>{c.t(('Pay with Tabby, Tamara or the way that suits you','ادفع عبر تابي أو تمارا أو بالطريقة التي تناسبك'))}</h1>
+<p class="lede">{E(c.t(('Laprocx accepts Tabby and Tamara for typing, visa, PRO and company services, so you can split the cost into instalments. You can also pay cash at any e& money machine near you, pay instantly with Aani, use a payment link or bank transfer, pay cash at our office, or have our staff collect the cash from you.','تقبل لابروكس الدفع عبر تابي وتمارا لخدمات الطباعة والإقامات والمندوب والشركات، لتقسّط التكلفة على دفعات. ويمكنك أيضاً الدفع نقداً عبر أي جهاز e& money قريب منك، أو الدفع الفوري عبر آني، أو رابط دفع أو تحويل بنكي، أو نقداً في مكتبنا، أو يستلم مندوبنا المبلغ منك نقداً.')))}</p>
+<div class="btns">{wa_btn(c,('Pay with Tabby or Tamara','ادفع عبر تابي أو تمارا'),msg)}</div></div></section>
+<div class="wrap content">
+<h2 class="sub-h">{c.t(('Ways to pay','طرق الدفع المتاحة'))}</h2><div class="cards pay-grid">{cards}</div>
+<div class="split" style="margin-top:2.4rem"><div class="prose"><h2 style="margin-top:0">{c.t(('How paying works','كيف يتم الدفع'))}</h2>
+<ol class="flow"><li>{c.t(('Get your written quote on WhatsApp','احصل على عرضك المكتوب على واتساب'))}</li><li>{c.t(('Choose how you want to pay','اختر طريقة الدفع'))}</li><li>{c.t(('Pay by link, transfer or deposit and send us the receipt','ادفع عبر الرابط أو التحويل أو الإيداع وأرسل لنا الإيصال'))}</li><li>{c.t(('We start your application','نبدأ معاملتك'))}</li></ol>
+<p class="note-sm">{c.t(('Tabby and Tamara decide approval and instalment terms. We confirm in your quote which amounts can be paid in instalments.','تحدد تابي وتمارا الموافقة وشروط الأقساط، ونوضح في عرضك أي المبالغ يمكن تقسيطها.'))}</p></div>
+<div><h2 style="margin-top:0">{c.t(('Common questions','أسئلة شائعة'))}</h2><div class="faq">{faq}</div></div></div></div>'''
+    schema=[crumbs_schema(c,items),
+            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":c.t(q),"acceptedAnswer":{"@type":"Answer","text":c.t(a)}} for q,a in PAY_FAQ]}]
+    write_page(c, c.t(('Typing Center Accepting Tabby and Tamara in the UAE','مكتب طباعة يقبل تابي وتمارا في الإمارات')),
+      c.t(('Laprocx accepts Tabby and Tamara instalments for typing, visa, PRO and company setup services in the UAE, plus e& money deposit, Aani, payment link, bank transfer, cash at the office and cash collection.','تقبل لابروكس الدفع بالتقسيط عبر تابي وتمارا لخدمات الطباعة والإقامات والمندوب وتأسيس الشركات في الإمارات، إلى جانب إيداع e& money وآني ورابط الدفع والتحويل البنكي والنقد في المكتب والتحصيل النقدي.')),
+      body, schema)
 
 # ---------------------------------------------------------------- legal
 def legal(c, path, title, sections):
@@ -469,11 +515,11 @@ def home(c):
     ld = {"@context":"https://schema.org","@type":"ProfessionalService","name":"Laprocx Business Services","alternateName":"لابروكس لخدمات الأعمال",
           "url":BASE+'/',"logo":BASE+"/assets/app-icon-512.png","image":BASE+"/assets/og-image.png","telephone":PHONE,"email":EMAIL,
           "description":c.t(('Company setup, PRO services and visas for UAE businesses and professionals.','تأسيس الشركات وخدمات المندوب والإقامات للشركات والمهنيين في الإمارات.')),
-          "areaServed":{"@type":"Country","name":"United Arab Emirates"},"knowsLanguage":["en","ar"],
+          "areaServed":{"@type":"Country","name":"United Arab Emirates"},"knowsLanguage":["en","ar"],"paymentAccepted":"Tabby, Tamara, e& money deposit, Credit card, Debit card, Payment link, Bank transfer, Aani, Cash, Cash collection, Cash deposit",
           "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"22:00"}]}
     site = {"@context":"https://schema.org","@type":"WebSite","name":"Laprocx Business Services","url":BASE+'/',"inLanguage":["en","ar"]}
     write_page(c, c.t(('Laprocx Business Services | Company Setup, PRO and Visas in the UAE','لابروكس لخدمات الأعمال | تأسيس الشركات وخدمات المندوب والإقامات في الإمارات')),
-      c.t(('Company setup, PRO services and Golden, Freelance and Investor visas, plus typing, attestation and travel. Send documents online and track every step.','تأسيس الشركات وخدمات المندوب والإقامات الذهبية والعمل الحر والمستثمر، مع الطباعة والتصديق والسفر. أرسل مستنداتك أونلاين وتابع كل خطوة.')),
+      c.t(('Company setup, PRO services and Golden, Freelance and Investor visas, plus typing, attestation and travel. Pay with Tabby or Tamara and track every step.','تأسيس الشركات وخدمات المندوب والإقامات الذهبية والعمل الحر والمستثمر، مع الطباعة والتصديق والسفر. ادفع عبر تابي أو تمارا وتابع كل خطوة.')),
       body, [ld, site])
 
 def notfound(c):
@@ -492,7 +538,7 @@ def build():
     shutil.copy(os.path.join(HERE,'site.js'), os.path.join(OUT,'assets','site.js'))
     for lang in ('en','ar'):
         home(Ctx('/',lang)); services_index(Ctx('/services/',lang)); pro_plans(Ctx('/pro-plans/',lang))
-        estimate(Ctx('/estimate/',lang)); about(Ctx('/about/',lang)); contact(Ctx('/contact/',lang))
+        estimate(Ctx('/estimate/',lang)); about(Ctx('/about/',lang)); contact(Ctx('/contact/',lang)); payment_page(Ctx('/payment-options/',lang))
         legal(Ctx('/privacy/',lang),'/privacy/',('Privacy policy','سياسة الخصوصية'),PRIVACY)
         legal(Ctx('/terms/',lang),'/terms/',('Terms of service','شروط الخدمة'),TERMS)
         for s in SERVICES: service_page(Ctx(s['slug'],lang), s)
