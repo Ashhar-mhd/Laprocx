@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from content_services import S as SERVICES
 from content_briefs import BRIEFS
+from content_locations import LOCATIONS, LOC_UPDATED
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'out-' + MODE)
@@ -79,7 +80,7 @@ def footer(c):
 <p style="margin-top:1rem"><span dir="ltr">{PHONE}</span><br>{EMAIL}<br>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</p></div>
 <div><h4>{c.t(('For business','للشركات'))}</h4><ul>{biz}</ul></div>
 <div><h4>{c.t(('For individuals','للأفراد'))}</h4><ul>{ind}</ul></div>
-<div><h4>{c.t(('Laprocx','لابروكس'))}</h4><ul>{li('/pro-plans/',('PRO plans','باقات المندوب'))}{li('/brief/',('Daily Brief','الموجز اليومي'))}{li('/estimate/',('Fee estimate','تقدير الرسوم'))}{li('/payment-options/',('Payment options','طرق الدفع'))}{li('/about/',('About','من نحن'))}{li('/contact/',('Contact','تواصل معنا'))}</ul></div>
+<div><h4>{c.t(('Laprocx','لابروكس'))}</h4><ul>{li('/pro-plans/',('PRO plans','باقات المندوب'))}{li('/brief/',('Daily Brief','الموجز اليومي'))}{li('/estimate/',('Fee estimate','تقدير الرسوم'))}{li('/payment-options/',('Payment options','طرق الدفع'))}{li(LOC_HUB[0],LOC_HUB[1])}{li('/about/',('About','من نحن'))}{li('/contact/',('Contact','تواصل معنا'))}</ul></div>
 <div class="legal"><span>{c.t(('© 2026 Laprocx Business Services. A private business services company.','© ٢٠٢٦ لابروكس لخدمات الأعمال. شركة خدمات خاصة.'))}</span><span><a href="{c.url('/privacy/')}">{c.t(('Privacy','الخصوصية'))}</a> · <a href="{c.url('/terms/')}">{c.t(('Terms','الشروط'))}</a></span></div>
 <p class="credit">{c.t(('Website designed by','تصميم الموقع:'))} <a href="{IG_CREDIT}" target="_blank" rel="noopener" dir="ltr">@Ashar_Mhd__</a></p>
 </div></footer>
@@ -318,7 +319,7 @@ def about(c):
 <p>{c.t(('Laprocx is a private business services company. We are not a government office. We prepare your applications and submit them through the official government channels, then follow them until they are approved.','لابروكس شركة خدمات أعمال خاصة، ولسنا جهة حكومية. نجهز طلباتك ونقدمها عبر القنوات الحكومية الرسمية، ونتابعها حتى الاعتماد.'))}</p>
 </div>
 <div class="cta-box corner" style="grid-template-columns:1fr"><div><h2>{c.t(('Talk to us','تواصل معنا'))}</h2><p>{c.t(('Tell us what you need and we will reply with a clear plan.','أخبرنا بما تحتاجه ونرد عليك بخطة واضحة.'))}</p></div>
-<dl class="contact-list"><div><dt>{c.t(('WhatsApp / phone','واتساب / هاتف'))}</dt><dd dir="ltr">{PHONE}</dd></div><div><dt>{c.t(('Email','البريد'))}</dt><dd dir="ltr">{EMAIL}</dd></div><div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Announced soon','يُعلن عنه قريباً'))}</dd></div></dl>
+<dl class="contact-list"><div><dt>{c.t(('WhatsApp / phone','واتساب / هاتف'))}</dt><dd dir="ltr">{PHONE}</dd></div><div><dt>{c.t(('Email','البريد'))}</dt><dd dir="ltr">{EMAIL}</dd></div><div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Sharjah. Message us on WhatsApp for the location.','الشارقة. راسلنا على واتساب للحصول على الموقع.'))}</dd></div></dl>
 <div>{wa_btn(c,('Start on WhatsApp','ابدأ على واتساب'))}</div></div></div></div>'''
     write_page(c, c.t(('About Laprocx Business Services','عن لابروكس لخدمات الأعمال')),
       c.t(('Laprocx Business Services helps UAE founders, companies and professionals with company setup, PRO services, visas and everyday paperwork.','تساعد لابروكس لخدمات الأعمال المؤسسين والشركات والمهنيين في الإمارات في تأسيس الشركات وخدمات المندوب والإقامات والمعاملات اليومية.')), body, [crumbs_schema(c,items)])
@@ -329,7 +330,7 @@ def contact(c):
     opts=''.join(f'<option>{c.t(s["name"])}</option>' for s in SERVICES)+f'<option>{c.t(("Something else","أمر آخر"))}</option>'
     body=f'''<section class="page-hero" style="padding:0"><div class="wrap">{crumbs_html(c,items)}
 <p class="eyebrow">{c.t(('Contact','تواصل معنا'))}</p><h1>{c.t(('Tell us what you need','أخبرنا بما تحتاجه'))}</h1>
-<p class="lede">{c.t(('WhatsApp is the fastest way to reach us. Our new office opens soon, and until then we serve you on WhatsApp, phone and email.','واتساب هو أسرع طريقة للتواصل معنا. مكتبنا الجديد سيفتتح قريباً، وحتى ذلك الحين نخدمك عبر واتساب والهاتف والبريد.'))}</p></div></section>
+<p class="lede">{c.t(('WhatsApp is the fastest way to reach us. You can also visit our office in Sharjah, call or email us.','واتساب هو أسرع طريقة للتواصل معنا. ويمكنك أيضاً زيارة مكتبنا في الشارقة أو الاتصال بنا أو مراسلتنا بالبريد.'))}</p></div></section>
 <div class="wrap content"><div class="split">
 <div class="est corner"><h3 style="margin-top:0">{c.t(('Send us a message','أرسل لنا رسالة'))}</h3>
 <form class="form" id="contact-form" data-wa="{WA_NUM}" data-lang="{c.lang}">
@@ -343,7 +344,7 @@ def contact(c):
 <div><dt>{c.t(('Email','البريد'))}</dt><dd dir="ltr">{EMAIL}</dd></div>
 <div><dt>{c.t(('Hours','المواعيد'))}</dt><dd>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</dd></div>
 <div><dt>{c.t(('Payment','الدفع'))}</dt><dd><a href="{c.url('/payment-options/')}">{E(c.t(('Tabby, Tamara, payment link, cash collection and more','تابي، تمارا، رابط دفع، تحصيل نقدي والمزيد')))}</a></dd></div>
-<div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Announced soon','يُعلن عنه قريباً'))}</dd></div></dl>
+<div><dt>{c.t(('Office','المكتب'))}</dt><dd>{c.t(('Sharjah. Message us on WhatsApp for the location.','الشارقة. راسلنا على واتساب للحصول على الموقع.'))}</dd></div></dl>
 <div style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem">{wa_btn(c,('Chat on WhatsApp','تحدث على واتساب'))}<a class="btn btn-ghost" href="mailto:{EMAIL}">{c.t(('Email us','راسلنا بالبريد'))}</a></div></div>
 </div></div>'''
     write_page(c, c.t(('Contact Laprocx Business Services','تواصل مع لابروكس لخدمات الأعمال')),
@@ -393,6 +394,73 @@ def payment_page(c):
     write_page(c, c.t(('Typing Center Accepting Tabby and Tamara in the UAE','مكتب طباعة يقبل تابي وتمارا في الإمارات')),
       c.t(('Laprocx accepts Tabby and Tamara instalments for typing, visa, PRO and company setup services in the UAE, plus e& money deposit, Aani, payment link, bank transfer, cash at the office and cash collection.','تقبل لابروكس الدفع بالتقسيط عبر تابي وتمارا لخدمات الطباعة والإقامات والمندوب وتأسيس الشركات في الإمارات، إلى جانب إيداع e& money وآني ورابط الدفع والتحويل البنكي والنقد في المكتب والتحصيل النقدي.')),
       body, schema)
+
+# ---------------------------------------------------------------- emirate pages
+LOC_HUB=('/typing-center/', ('Typing center by emirate','مكتب الطباعة حسب الإمارة'))
+def lpath_loc(L): return f"/typing-center/{L['key']}/"
+def location_page(c, L):
+    n=L['name']
+    items=[HOME_CRUMB, LOC_HUB, (lpath_loc(L), n)]
+    msg=c.t((f"Hello Laprocx, I am in {n[0]} and I need help with: ", f"مرحباً لابروكس، أنا في {n[1]} وأحتاج مساعدة في: "))
+    cards=''.join(svc_card(c, SVC_BY[k]) for k in L['svcs'])
+    auth=''.join(f'<div><dt>{c.t(r)}</dt><dd>{c.t(b)}</dd></div>' for r,b in L['auth'])
+    faq=''.join(f'<details{" open" if i==0 else ""}><summary>{E(c.t(q))}</summary><p>{E(c.t(a))}</p></details>' for i,(q,a) in enumerate(L['faq']))
+    others=''.join(f'<a href="{c.url(lpath_loc(o))}">{c.t(o["name"])}<small>{c.t(o["serve"])}</small></a>' for o in LOCATIONS if o is not L)
+    steps=[('Message us on WhatsApp with what you need','راسلنا على واتساب بما تحتاجه'),
+           ('Get a written quote with government fees and our fee','احصل على عرض مكتوب بالرسوم الحكومية ورسوم خدمتنا'),
+           (('Visit our office or send your documents on WhatsApp','زرنا في المكتب أو أرسل مستنداتك على واتساب') if L['office'] else ('Send your documents on WhatsApp, or ask about collection','أرسل مستنداتك على واتساب، أو اسأل عن الاستلام')),
+           ('We submit through the official channels and keep you updated','نقدم الطلب عبر القنوات الرسمية ونبقيك على اطلاع')]
+    steps_html=''.join(f'<li>{c.t(x)}</li>' for x in steps)
+    body=f'''<section class="page-hero" style="padding:0"><div class="wrap">
+{crumbs_html(c, items)}
+<p class="eyebrow">{c.t(('Typing and business services','خدمات الطباعة والأعمال'))}</p>
+<h1>{c.t((f"Typing center services in {n[0]}", f"خدمات مكتب الطباعة في {n[1]}"))}</h1>
+<p class="lede">{E(c.t(L['lede']))}</p>
+<div class="btns">{wa_btn(c, ('Start on WhatsApp','ابدأ على واتساب'), msg)}<a class="btn btn-ghost" href="{c.url('/payment-options/')}">{c.t(('Payment options','طرق الدفع'))}</a></div>
+<dl class="facts">
+<div><dt>{c.t(('How we serve you','كيف نخدمك'))}</dt><dd>{c.t(L['serve'])}</dd></div>
+<div><dt>{c.t(('Hours','المواعيد'))}</dt><dd>{c.t(('Mon – Sat, 9 AM – 10 PM','الاثنين – السبت، ٩ ص – ١٠ م'))}</dd></div>
+<div><dt>{c.t(('Fees','الرسوم'))}</dt><dd>{c.t(('Written quote before we start','عرض مكتوب قبل البدء'))}</dd></div>
+</dl>
+</div></section>
+<div class="wrap content">
+<h2 class="sub-h">{c.t((f"Popular services in {n[0]}", f"خدمات مطلوبة في {n[1]}"))}</h2>
+<div class="svc-grid all">{cards}</div>
+<div class="art" style="padding:0;margin-top:2.4rem">
+<div>
+<section class="part"><h2><i></i><span>{c.t((f"Who handles what in {n[0]}", f"الجهات المختصة في {n[1]}"))}</span></h2>
+<dl class="contact-list">{auth}</dl>
+<p>{E(c.t(L['local']))}</p>
+<p class="note-sm">{c.t(('Authorities and steps can change. We confirm the right office for your case before we start.','قد تتغير الجهات والخطوات. نؤكد الجهة الصحيحة لحالتك قبل البدء.'))}</p></section>
+<section class="part"><h2><i></i><span>{c.t(('How it works','كيف تتم المعاملة'))}</span></h2><ol class="flow">{steps_html}</ol></section>
+<section class="part"><h2><i></i><span>{c.t(('Fees and payment','الرسوم والدفع'))}</span></h2><p>{c.t(('You pay the government fees at cost plus our service fee, both in a written quote before we start.','تدفع الرسوم الحكومية بتكلفتها الفعلية مع رسوم خدمتنا، وكلاهما في عرض مكتوب قبل البدء.'))} {pay_line(c)}</p></section>
+<section class="part do"><h2><i></i><span>{c.t(('Common questions','أسئلة شائعة'))}</span></h2><div class="faq">{faq}</div>
+{wa_btn(c, ('Ask us on WhatsApp','اسألنا على واتساب'), msg)}</section>
+<p class="disc">{c.t(('Laprocx is a private business services company. We prepare and submit applications through the official government channels.','لابروكس شركة خدمات أعمال خاصة. نجهز الطلبات ونقدمها عبر القنوات الحكومية الرسمية.'))}</p>
+</div>
+<aside class="side">
+<div class="box green"><h3>{c.t(('We handle it for you','نتولاها عنك'))}</h3><p>{c.t(('Send your documents on WhatsApp and get a written quote.','أرسل مستنداتك على واتساب واحصل على عرض مكتوب.'))}</p><a class="btn btn-gold" href="{wa(msg)}">{c.t(('Start now →','ابدأ الآن ←'))}</a></div>
+<div class="box"><h3>{c.t(('Other emirates','إمارات أخرى'))}</h3><div class="mini">{others}</div></div>
+</aside>
+</div></div>'''
+    biz={"@context":"https://schema.org","@type":"ProfessionalService","name":"Laprocx Business Services","url":BASE+'/',"telephone":PHONE,
+         "areaServed":{"@type":"AdministrativeArea","name":c.t(n)},"paymentAccepted":PAY_NAMES_EN}
+    if L['office']: biz["address"]={"@type":"PostalAddress","addressLocality":"Sharjah","addressRegion":"Sharjah","addressCountry":"AE"}
+    schema=[crumbs_schema(c, items), biz,
+            {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":c.t(q),"acceptedAnswer":{"@type":"Answer","text":c.t(a)}} for q,a in L['faq']]}]
+    write_page(c, c.t(L['title']), c.t(L['desc']), body, schema)
+
+def location_hub(c):
+    items=[HOME_CRUMB, LOC_HUB]
+    cards=''.join(f'<a class="card" href="{c.url(lpath_loc(L))}"><h3>{c.t(L["name"])}</h3><p>{c.t(L["serve"])}</p><span class="go">{c.t(("Details →","التفاصيل ←"))}</span></a>' for L in LOCATIONS)
+    body=f'''<section class="page-hero" style="padding:0"><div class="wrap">{crumbs_html(c,items)}
+<p class="eyebrow">{c.t(('Across the UAE','في جميع أنحاء الإمارات'))}</p><h1>{c.t(('Typing center services in every emirate','خدمات مكتب الطباعة في كل الإمارات'))}</h1>
+<p class="lede">{c.t(('Our office is in Sharjah, and we serve customers in all seven emirates on WhatsApp. Pick your emirate to see the services and authorities that apply to you.','مكتبنا في الشارقة، ونخدم عملاءنا في الإمارات السبع عبر واتساب. اختر إمارتك لترى الخدمات والجهات المختصة بك.'))}</p>
+<div class="btns">{wa_btn(c,('Start on WhatsApp','ابدأ على واتساب'))}</div></div></section>
+<div class="wrap content"><div class="cards">{cards}</div></div>'''
+    write_page(c, c.t(('Typing Center Services in Sharjah, Dubai and All UAE Emirates','خدمات مكتب الطباعة في الشارقة ودبي وكل إمارات الدولة')),
+      c.t(('Laprocx is a typing and business services center based in Sharjah, serving Dubai, Ajman, Abu Dhabi, Ras Al Khaimah, Umm Al Quwain and Fujairah on WhatsApp.','لابروكس مكتب طباعة وخدمات أعمال في الشارقة، يخدم دبي وعجمان وأبوظبي ورأس الخيمة وأم القيوين والفجيرة عبر واتساب.')),
+      body, [crumbs_schema(c,items)])
 
 # ---------------------------------------------------------------- legal
 def legal(c, path, title, sections):
@@ -539,6 +607,8 @@ def build():
     for lang in ('en','ar'):
         home(Ctx('/',lang)); services_index(Ctx('/services/',lang)); pro_plans(Ctx('/pro-plans/',lang))
         estimate(Ctx('/estimate/',lang)); about(Ctx('/about/',lang)); contact(Ctx('/contact/',lang)); payment_page(Ctx('/payment-options/',lang))
+        location_hub(Ctx(LOC_HUB[0],lang))
+        for L in LOCATIONS: location_page(Ctx(lpath_loc(L),lang), L)
         legal(Ctx('/privacy/',lang),'/privacy/',('Privacy policy','سياسة الخصوصية'),PRIVACY)
         legal(Ctx('/terms/',lang),'/terms/',('Terms of service','شروط الخدمة'),TERMS)
         for s in SERVICES: service_page(Ctx(s['slug'],lang), s)
@@ -553,6 +623,7 @@ def build():
         # real change date per page, so Google knows which pages to recrawl
         if p in bdate: return bdate[p]
         if p in ('/','/brief/'): return newest
+        if p.startswith('/typing-center/') or p=='/contact/': return LOC_UPDATED
         sv=[b['date'] for b in BRIEFS if b['svc']==p]
         return max(sv+['2026-11-09'])
     for p,lang,noi in PAGES:
