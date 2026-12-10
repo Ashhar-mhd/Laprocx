@@ -67,7 +67,7 @@ def header(c):
     return f'''<header class="site"><div class="wrap">
 <a class="logo" href="{c.url('/')}" aria-label="{c.t(('Laprocx Business Services home','الصفحة الرئيسية للابروكس'))}"><img src="{c.asset(logo)}" alt="{c.t(('Laprocx Business Services','لابروكس لخدمات الأعمال'))}" width="125" height="46"></a>
 <nav class="main" aria-label="{c.t(('Main','القائمة الرئيسية'))}">{nav}</nav>
-<a class="lang-link" href="{c.url('/' if c.path=='/404/' else c.path, other)}" hreflang="{other}" lang="{other}">{'English' if c.ar else 'العربية'}</a>
+<a class="lang-link" href="{c.url('/' if c.path in ('/404/','/offline/') else c.path, other)}" hreflang="{other}" lang="{other}">{'English' if c.ar else 'العربية'}</a>
 <a class="btn btn-wa" href="{wa()}">{WAICON}<span>{c.t(('WhatsApp','واتساب'))}</span></a>
 </div><div class="wrap"><nav class="mnav" aria-label="{c.t(('Main','القائمة الرئيسية'))}">{nav}</nav></div></header>'''
 
@@ -82,6 +82,7 @@ def footer(c):
 <div><h4>{c.t(('For individuals','للأفراد'))}</h4><ul>{ind}</ul></div>
 <div><h4>{c.t(('Laprocx','لابروكس'))}</h4><ul>{li('/pro-plans/',('PRO plans','باقات المندوب'))}{li('/brief/',('Daily Brief','الموجز اليومي'))}{li('/estimate/',('Fee estimate','تقدير الرسوم'))}{li('/payment-options/',('Payment options','طرق الدفع'))}{li(LOC_HUB[0],LOC_HUB[1])}{li('/about/',('About','من نحن'))}{li('/contact/',('Contact','تواصل معنا'))}</ul></div>
 <div class="legal"><span>{c.t(('© 2026 Laprocx Business Services. A private business services company.','© ٢٠٢٦ لابروكس لخدمات الأعمال. شركة خدمات خاصة.'))}</span><span><a href="{c.url('/privacy/')}">{c.t(('Privacy','الخصوصية'))}</a> · <a href="{c.url('/terms/')}">{c.t(('Terms','الشروط'))}</a></span></div>
+<p class="install-row"><button class="btn btn-ghost install-app" id="install-app" type="button" hidden>{c.t(('Add Laprocx to your home screen','أضف لابروكس إلى شاشتك الرئيسية'))}</button></p>
 <p class="credit">{c.t(('Website designed by','تصميم الموقع:'))} <a href="{IG_CREDIT}" target="_blank" rel="noopener" dir="ltr">@Ashar_Mhd__</a></p>
 </div></footer>
 <a class="wa-float" href="{wa()}" aria-label="WhatsApp">{WAICON}</a>'''
@@ -123,6 +124,7 @@ def write_page(c, title, desc, body, schema=(), og_type='website', has_ar=True, 
 <meta name="theme-color" content="#0B4F45">
 {'<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">' if MODE=='prod' else ''}<link rel="icon" href="{'/favicon.ico' if MODE=='prod' else c.asset('favicon.ico')}" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="{'/favicon-192.png' if MODE=='prod' else c.asset('app-icon-192.png')}"><link rel="icon" type="image/png" sizes="32x32" href="{c.asset('favicon-32.png')}">
 <link rel="apple-touch-icon" href="{c.asset('apple-touch-icon-180.png')}"><link rel="manifest" href="{c.asset('site.webmanifest')}">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Laprocx"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="application-name" content="Laprocx">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{c.asset('site.css')}">
@@ -595,6 +597,12 @@ def notfound(c):
 <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="{c.url('/services/')}">{c.t(('See all services','كل الخدمات'))}</a>{wa_btn(c,('Ask on WhatsApp','اسأل على واتساب'))}</div></div>'''
     write_page(c, c.t(('Page not found','الصفحة غير موجودة')), c.t(('Page not found','الصفحة غير موجودة')), body, noindex=True, has_ar=False)
 
+def offline(c):
+    body=f'''<div class="wrap notfound"><h1>You are offline</h1><p class="lede" style="margin:0 auto 1rem;color:var(--slate)">Check your internet connection and try again. You can still reach us on WhatsApp or by phone.</p>
+<p class="lede" lang="ar" dir="rtl" style="margin:0 auto 1.6rem;color:var(--slate)">أنت غير متصل بالإنترنت. تحقق من الاتصال وحاول مرة أخرى، ويمكنك التواصل معنا عبر واتساب أو الهاتف.</p>
+<div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap">{wa_btn(c,('Chat on WhatsApp','تحدث على واتساب'))}<a class="btn btn-ghost" href="tel:{PHONE.replace(' ','')}">{PHONE}</a></div></div>'''
+    write_page(c, 'You are offline | Laprocx', 'You are offline.', body, noindex=True, has_ar=False)
+
 # ---------------------------------------------------------------- build
 def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -615,6 +623,7 @@ def build():
         brief_index(Ctx('/brief/',lang))
         for b in BRIEFS: brief_page(Ctx(bpath(b),lang), b)
     notfound(Ctx('/404/','en'))
+    offline(Ctx('/offline/','en'))
     # sitemap + robots + manifest
     urls=[]
     newest=max(b['date'] for b in BRIEFS)
@@ -633,7 +642,12 @@ def build():
     open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n')
     shutil.copy(os.path.join(BRAND,'favicon.ico'), os.path.join(OUT,'favicon.ico')); shutil.copy(os.path.join(BRAND,'app-icon-192.png'), os.path.join(OUT,'favicon-192.png')); shutil.copy(os.path.join(BRAND,'favicon-96.png'), os.path.join(OUT,'favicon-96.png'))
     open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-    open(os.path.join(OUT,'assets','site.webmanifest'),'w').write(json.dumps({"name":"Laprocx Business Services","short_name":"Laprocx","icons":[{"src":"/assets/app-icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/app-icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#0B4F45","background_color":"#F3F7F5","display":"browser"}))
+    open(os.path.join(OUT,'assets','site.webmanifest'),'w').write(json.dumps({"name":"Laprocx Business Services","short_name":"Laprocx","description":"Visa, Emirates ID, PRO and company services in the UAE.","id":"/","start_url":"/?utm_source=homescreen&utm_medium=app","scope":"/","display":"standalone","orientation":"portrait","lang":"en","dir":"ltr",
+      "icons":[{"src":"/assets/app-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/assets/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+               {"src":"/assets/app-icon-maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"/assets/app-icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+      "shortcuts":[{"name":"العربية","url":"/ar/"},{"name":"Daily Brief","url":"/brief/"}],
+      "theme_color":"#0B4F45","background_color":"#F3F7F5"}))
+    shutil.copy(os.path.join(HERE,'sw.js'), os.path.join(OUT,'sw.js'))
     print(len(PAGES),'pages ->',OUT)
 
 build()
