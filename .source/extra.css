@@ -62,3 +62,5 @@ footer .credit a:hover{color:#E2C27F}
 .pay-grid .card{cursor:default}
 .pay-grid .card:hover{transform:none}
 .contact-list dd a{color:inherit}
+.install-row{margin-top:1.2rem}
+.install-app{font-size:.9rem;padding:.6rem 1.1rem;color:#fff;border-color:rgba(255,255,255,.4)}

@@ -65,3 +65,14 @@
     if(h.indexOf('https://wa.me/')===0)ev('whatsapp');else if(h.indexOf('tel:')===0)ev('phone');else if(h.indexOf('mailto:')===0)ev('email')},true);
   if(cf)cf.addEventListener('submit',function(){ev('contact_form')},true);
 })();
+
+// install as an app ("Add to home screen")
+(function(){
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+  }
+  var btn=document.getElementById('install-app'),deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(btn)btn.hidden=false});
+  if(btn)btn.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.hidden=true})};
+  window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true;if(window.gtag)gtag('event','app_installed')});
+})();
