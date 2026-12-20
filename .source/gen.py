@@ -85,7 +85,8 @@ def footer(c):
 <p class="install-row"><button class="btn btn-ghost install-app" id="install-app" type="button" hidden>{c.t(('Add Laprocx to your home screen','أضف لابروكس إلى شاشتك الرئيسية'))}</button></p>
 <p class="credit">{c.t(('Website designed by','تصميم الموقع:'))} <a href="{IG_CREDIT}" target="_blank" rel="noopener" dir="ltr">@Ashar_Mhd__</a></p>
 </div></footer>
-<a class="wa-float" href="{wa()}" aria-label="WhatsApp">{WAICON}</a>'''
+<a class="wa-float" href="{wa()}" aria-label="WhatsApp">{WAICON}</a>
+<a class="call-float" href="tel:{PHONE.replace(' ','')}" aria-label="{c.t(('Call us','اتصل بنا'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></a>'''
 
 def crumbs_schema(c, items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
