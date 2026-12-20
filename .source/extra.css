@@ -66,3 +66,6 @@ footer .credit a:hover{color:#E2C27F}
 .install-app{font-size:.9rem;padding:.6rem 1.1rem;color:#fff;border-color:rgba(255,255,255,.4)}
 /* phone: hide header when scrolling down, show when scrolling up */
 @media (max-width:900px){header.site{transition:transform .25s ease}header.site.hide{transform:translateY(-110%)}}
+/* call bubble, mirrors the WhatsApp bubble on the other side */
+.call-float{position:fixed;inset-inline-start:max(18px, env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.call-float svg{width:26px;height:26px}
