@@ -69,3 +69,5 @@ footer .credit a:hover{color:#E2C27F}
 /* call bubble, mirrors the WhatsApp bubble on the other side */
 .call-float{position:fixed;inset-inline-start:max(18px, env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
 .call-float svg{width:26px;height:26px}
+/* phone: slightly smaller WhatsApp and call bubbles */
+@media (max-width:600px){.wa-float,.call-float{width:48px;height:48px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.wa-float{inset-inline-end:max(14px, env(safe-area-inset-right,0px))}.call-float{inset-inline-start:max(14px, env(safe-area-inset-left,0px))}.wa-float svg{width:24px;height:24px}.call-float svg{width:22px;height:22px}}
