@@ -76,3 +76,15 @@
   if(btn)btn.onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.hidden=true})};
   window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true;if(window.gtag)gtag('event','app_installed')});
 })();
+
+(function(){
+  // Phones: slide the header away while scrolling down, bring it back on scroll up.
+  var h=document.querySelector('header.site');if(!h||!window.matchMedia)return;
+  var mq=window.matchMedia('(max-width:900px)'),last=window.scrollY,tick=false;
+  function upd(){tick=false;var y=window.scrollY;
+    if(!mq.matches||y<80||h.contains(document.activeElement)){h.classList.remove('hide')}
+    else if(y>last+6){h.classList.add('hide')}
+    else if(y<last-6){h.classList.remove('hide')}
+    if(Math.abs(y-last)>6||y<80)last=y}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+})();

@@ -64,3 +64,5 @@ footer .credit a:hover{color:#E2C27F}
 .contact-list dd a{color:inherit}
 .install-row{margin-top:1.2rem}
 .install-app{font-size:.9rem;padding:.6rem 1.1rem;color:#fff;border-color:rgba(255,255,255,.4)}
+/* phone: hide header when scrolling down, show when scrolling up */
+@media (max-width:900px){header.site{transition:transform .25s ease}header.site.hide{transform:translateY(-110%)}}
