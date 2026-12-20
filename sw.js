@@ -1,6 +1,6 @@
 // Laprocx service worker: lets the site install like an app and shows an offline page.
 // Pages always come from the network first, so customers never see old content.
-var CACHE='laprocx-v1';
+var CACHE='laprocx-v2';
 var OFFLINE='/offline/';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll([OFFLINE,'/assets/site.css','/assets/app-icon-192.png'])}));
