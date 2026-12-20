@@ -46,14 +46,19 @@ class Ctx:
         return (rel.rstrip('/') + '/' if rel != '.' else '') + 'index.html' + anchor
     def asset(s, f):
         if MODE == 'prod':
-            return '/assets/' + f
+            # version css/js so a new page never loads an old cached style file
+            return '/assets/' + f + (('?v=' + ASSET_VER[f]) if f in ASSET_VER else '')
         return os.path.relpath('/assets/' + f, s.here())
+
+import hashlib as _hl
+def _h(*names): return _hl.md5(b''.join(open(os.path.join(HERE,n),'rb').read() for n in names)).hexdigest()[:8]
+ASSET_VER = {'site.css': _h('site.css','extra.css'), 'site.js': _h('site.js')}
 
 def wa(text=''):
     from urllib.parse import quote
     return f'https://wa.me/{WA_NUM}' + (f'?text={quote(text)}' if text else '')
 
-WAICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>'
+WAICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>'
 ICONS = open(os.path.join(HERE, 'icons.svg')).read()
 SVC_BY = {s['slug']: s for s in SERVICES}
 NAV = [('/services/', ('Services', 'الخدمات')), ('/pro-plans/', ('PRO Plans', 'باقات المندوب')),
@@ -86,7 +91,7 @@ def footer(c):
 <p class="credit">{c.t(('Website designed by','تصميم الموقع:'))} <a href="{IG_CREDIT}" target="_blank" rel="noopener" dir="ltr">@Ashar_Mhd__</a></p>
 </div></footer>
 <a class="wa-float" href="{wa()}" aria-label="WhatsApp">{WAICON}</a>
-<a class="call-float" href="tel:{PHONE.replace(' ','')}" aria-label="{c.t(('Call us','اتصل بنا'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></a>'''
+<a class="call-float" href="tel:{PHONE.replace(' ','')}" aria-label="{c.t(('Call us','اتصل بنا'))}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><use href="#i-phone"/></svg></a>'''
 
 def crumbs_schema(c, items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
